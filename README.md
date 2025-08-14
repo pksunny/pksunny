@@ -128,6 +128,7 @@
   <a href="https://github.com/pksunny"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/></a>
   <a href="https://www.upwork.com/freelancers/~0102bc13bd382f7504?mp_source=share"><img src="https://img.shields.io/badge/Upwork-6fda44?style=for-the-badge&logo=upwork&logoColor=white"/></a>
   <a href="https://www.freelancer.com/u/PkSunny0"><img src="https://img.shields.io/badge/Freelancer-29B2FE?style=for-the-badge&logo=freelancer&logoColor=white"/></a>
+  <a href="https://www.tiktok.com/@muhammadhassanhafeez.dev"><img src="https://img.shields.io/badge/TikTok-000000?style=for-the-badge&logo=tiktok&logoColor=white"/></a>
 </p>
 
 ---
