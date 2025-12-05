@@ -12,7 +12,7 @@
 
 <p>🎯 I'm a <strong>solution-focused Flutter developer</strong> dedicated to transforming bold ideas into fast, reliable, and scalable apps.</p>
 
-<p>💡 With over <strong>2.5 years of hands-on experience</strong>, I bring more than just code — <strong>I bring results</strong>.</p>
+<p>💡 With over <strong>3 years of hands-on experience</strong>, I bring more than just code — <strong>I bring results</strong>.</p>
 
 <h3>🚀 Here's what I specialize in:</h3>
 
