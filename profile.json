@@ -1,0 +1,200 @@
+{
+  "username": "pksunny",
+  "name": "Muhammad Hassan Hafeez",
+  "role": "Senior Flutter Developer",
+  "location": "Rawalpindi, Pakistan",
+  "availability": "Open to work · Remote / relocation",
+  "portfolio": "https://muhammad-hassan-hafeez.vercel.app/",
+  "email": "sunnypk0312@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/muhammad-hassan-hafeez/",
+  "whatsapp": "https://wa.me/923121529141",
+  "projects": [
+    {
+      "name": "Light of Islam",
+      "category": "Faith & lifestyle",
+      "description": "Quran, prayer tools and Qibla guidance.",
+      "downloads": "100K+",
+      "android": "https://play.google.com/store/apps/details?id=com.quran.quranlearn.learnislam.islamiclight.zakatcalculator.tasbeehcounter.suplicationsduas.greetingsofislam.qiblafinder",
+      "ios": null
+    },
+    {
+      "name": "AI Photo Enhancer",
+      "category": "AI imaging",
+      "description": "Upscaling, restoration and background removal.",
+      "downloads": "10K+",
+      "android": "https://play.google.com/store/apps/details?id=com.photoenhancer.upscale.restore.photoeditor",
+      "ios": null
+    },
+    {
+      "name": "Notes: To Do & Reminders",
+      "category": "Productivity",
+      "description": "Notes, tasks, reminders and voice memos.",
+      "downloads": "10K+",
+      "android": "https://play.google.com/store/apps/details?id=com.notes.reminders.todolist.notepad",
+      "ios": "https://apps.apple.com/us/app/notes-to-do-list-reminders/id6761751108"
+    },
+    {
+      "name": "Weight Loss: Calorie Tracker",
+      "category": "Health & fitness",
+      "description": "Calorie tracking, meal plans and workouts.",
+      "downloads": "10K+",
+      "android": "https://play.google.com/store/apps/details?id=com.caloriecounter.workoutapp.weightloss",
+      "ios": null
+    },
+    {
+      "name": "AI Smart Reminder",
+      "category": "Productivity",
+      "description": "Smart reminders and daily planning.",
+      "downloads": "5K+",
+      "android": "https://play.google.com/store/apps/details?id=com.smartremider.dailyplanners.setreminder",
+      "ios": null
+    },
+    {
+      "name": "Water Tracker",
+      "category": "Health",
+      "description": "Hydration goals and drink reminders.",
+      "downloads": "5K+",
+      "android": "https://play.google.com/store/apps/details?id=com.waterreminder.watertracker.hydrated",
+      "ios": "https://apps.apple.com/us/app/water-reminder-drink-enough/id6799068269"
+    },
+    {
+      "name": "Teleprompter Video & Scripts",
+      "category": "Creator tools",
+      "description": "Video recording and script assistance.",
+      "downloads": null,
+      "android": "https://play.google.com/store/apps/details?id=com.cuevera.video.teleprompter",
+      "ios": null
+    },
+    {
+      "name": "Video to MP3 & Video Trimmer",
+      "category": "Media tools",
+      "description": "Video trimming and audio conversion.",
+      "downloads": null,
+      "android": "https://play.google.com/store/apps/details?id=com.mediacut.videotomp3",
+      "ios": null
+    },
+    {
+      "name": "AI Headshot Generator",
+      "category": "AI imaging",
+      "description": "AI-generated professional headshots.",
+      "downloads": null,
+      "android": "https://play.google.com/store/apps/details?id=com.headshots.faceapp.photos.profile",
+      "ios": null
+    },
+    {
+      "name": "Text Scanner: PDF & QR Scanner",
+      "category": "Productivity",
+      "description": "OCR, PDF and QR scanning.",
+      "downloads": null,
+      "android": "https://play.google.com/store/apps/details?id=com.maab.textscannerai",
+      "ios": null
+    },
+    {
+      "name": "Fly Quotes: Inspire & Motivate",
+      "category": "Lifestyle",
+      "description": "Daily quotes and motivation.",
+      "downloads": null,
+      "android": "https://play.google.com/store/apps/details?id=flyquotes.com",
+      "ios": null
+    },
+    {
+      "name": "Fitness App: Home Workout",
+      "category": "Health & fitness",
+      "description": "Workout routines and planning.",
+      "downloads": null,
+      "android": "https://play.google.com/store/apps/details?id=com.fitness.workout.homeworkout.planner",
+      "ios": null
+    }
+  ],
+  "credentials": [
+    {
+      "name": "Elements of AI",
+      "issuer": "University of Helsinki & Reaktor",
+      "date": "2020-08-29",
+      "url": "https://certificates.mooc.fi/validate/qimlcc6ufc"
+    },
+    {
+      "name": "AI Fluency: Framework and Foundations",
+      "issuer": "Claude Academy",
+      "date": "2026-12-14",
+      "url": "https://academy.claude.com/verify/917e8f493ea2939b1aee36442a8da7dc"
+    },
+    {
+      "name": "AI Capabilities and Limitations",
+      "issuer": "Claude Academy",
+      "date": "2026-12-14",
+      "url": "https://academy.claude.com/verify/5392dc7c5a2cc70c1f07aa45cacfa3cd"
+    },
+    {
+      "name": "Building Effective Human-Agent Teams (Beta)",
+      "issuer": "Claude Academy",
+      "date": "2026-12-14",
+      "url": "https://academy.claude.com/verify/4df381a804453201deb076785144b085"
+    },
+    {
+      "name": "Claude 101",
+      "issuer": "Claude Academy",
+      "date": "2026-12-15",
+      "url": "https://academy.claude.com/verify/c5dba816a318c29dbd9902d2c9291b04"
+    },
+    {
+      "name": "AI Fluency for Builders",
+      "issuer": "Claude Academy",
+      "date": "2026-12-15",
+      "url": "https://academy.claude.com/verify/5371d71135f1a965f337c2bfa98991a4"
+    },
+    {
+      "name": "Claude Code 101",
+      "issuer": "Claude Academy",
+      "date": "2026-12-15",
+      "url": "https://academy.claude.com/verify/13dd22dad5b51d599f8200d65c1ec7c7"
+    },
+    {
+      "name": "Getting Started with Generative AI",
+      "issuer": "IBM SkillsBuild",
+      "date": "2026-12-15",
+      "url": "https://www.credly.com/go/LwAlQSNZ"
+    },
+    {
+      "name": "AI Literacy",
+      "issuer": "IBM SkillsBuild",
+      "date": "2026-12-16",
+      "url": "https://www.credly.com/go/IGb7iDJW"
+    },
+    {
+      "name": "The Fundamentals of Digital Marketing",
+      "issuer": "Google Digital Unlocked",
+      "date": "Pending confirmation",
+      "url": null
+    }
+  ],
+  "socials": {
+    "GitHub": "https://github.com/pksunny",
+    "YouTube": "https://youtube.com/@muhammadhassanhafeez",
+    "Instagram": "https://www.instagram.com/muhammad_hassanhafeez.dev/",
+    "Behance": "https://www.behance.net/muhammadhassanhafeez",
+    "Upwork": "https://www.upwork.com/freelancers/~0102bc13bd382f7504?mp_source=share",
+    "Freelancer": "https://www.freelancer.com/u/PkSunny0",
+    "TikTok": "https://www.tiktok.com/@muhammadhassanhafeez.dev"
+  },
+  "experience": [
+    {
+      "role": "Senior Flutter Developer",
+      "company": "Zippy Ecom Solutions",
+      "period": "JUL 2025 — NOV 2026",
+      "detail": "E-commerce · Firebase · payments · real-time dispatch"
+    },
+    {
+      "role": "Flutter App Developer",
+      "company": "Fly Tech · Romania (remote)",
+      "period": "DEC 2023 — MAY 2025",
+      "detail": "Android & iOS · AI APIs · architecture · CI/CD"
+    },
+    {
+      "role": "Flutter App Developer Intern",
+      "company": "A1 Consultants",
+      "period": "AUG 2022 — NOV 2022",
+      "detail": "Flutter UI · backend integration"
+    }
+  ]
+}
