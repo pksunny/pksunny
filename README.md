@@ -27,6 +27,14 @@ I turn complex product requirements into polished Flutter apps—from architectu
 From a 50 MB data bottleneck reduced to under 1 MB, to apps published on Google Play: I work across the full product cycle—architecture, crisp interfaces, APIs, performance, payments and release. The cards below map the work in the same visual language as GitHub contributions: small blocks, shipped steadily, adding up to products.
 
 
+**[Explore portfolio & case studies](https://muhammad-hassan-hafeez.vercel.app/) · [Browse repositories](https://github.com/pksunny?tab=repositories) · [Contact me](mailto:sunnypk0312@gmail.com)**
+
+### What I bring
+
+- **Product delivery:** 12 store-linked apps across productivity, health, lifestyle and AI imaging.
+- **Performance:** CV-reported data-loading reduction from 50 MB to ≤1 MB using targeted loading and Dart isolates.
+- **Full release cycle:** architecture, UI, Firebase/REST integration, payments, CI/CD and store publishing.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./generated/career-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./generated/career-light.svg">
@@ -68,7 +76,12 @@ From a 50 MB data bottleneck reduced to under 1 MB, to apps published on Google 
 
 <sub>*Reported Google Play download tiers from the supplied CV; not real-time or unique-user figures.</sub>
 
-**Open-source & other work:** [Flutter UI & Animations](https://github.com/pksunny/flutter-ui-and-animations) · [Unique Suspended Ceilings UK](https://uniquesuspendedceilings.co.uk/)
+### More work
+
+| Project | What it is |
+|:--|:--|
+| [Flutter UI & Animations](https://github.com/pksunny/flutter-ui-and-animations) | Reusable Flutter interface and animation experiments. |
+| [Unique Suspended Ceilings UK](https://uniquesuspendedceilings.co.uk/) | Live business website. |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./generated/learning-dark.svg">
@@ -94,13 +107,17 @@ From a 50 MB data bottleneck reduced to under 1 MB, to apps published on Google 
 
 </details>
 
+## The GitHub work behind the profile
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./generated/activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./generated/activity-light.svg">
-  <img alt="GitHub public statistics and contribution activity; unavailable figures shown as dashes" src="./generated/activity-dark.svg" width="840">
+  <img alt="Public repositories, stars, followers, contribution history and streaks" src="./generated/activity-dark.svg" width="840">
 </picture>
 
-<sub>Initial public-profile snapshot; subsequent updates use available GitHub API data. Public repository stars exclude forks. Contribution totals follow GitHub’s returned calendar and may differ from public-only activity.</sub>
+**[Browse all repositories](https://github.com/pksunny?tab=repositories) · [View contribution history](https://github.com/pksunny)**
+
+<sub>Stats refresh through GitHub Actions. Contribution history reflects GitHub’s returned calendar; private work is included only when GitHub permits the workflow token to read the aggregate calendar.</sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./generated/footer-dark.svg">
@@ -110,7 +127,9 @@ From a 50 MB data bottleneck reduced to under 1 MB, to apps published on Google 
 
 <div align="center">
 
-**[View my portfolio](https://muhammad-hassan-hafeez.vercel.app/) · [Hire / collaborate](https://www.linkedin.com/in/muhammad-hassan-hafeez/) · [Send an email](mailto:sunnypk0312@gmail.com)**
+## Let’s build something useful
+
+**[Portfolio & case studies](https://muhammad-hassan-hafeez.vercel.app/) · [LinkedIn / hire me](https://www.linkedin.com/in/muhammad-hassan-hafeez/) · [Email](mailto:sunnypk0312@gmail.com) · [WhatsApp](https://wa.me/923121529141)**
 
 [GitHub](https://github.com/pksunny) · [YouTube](https://youtube.com/@muhammadhassanhafeez) · [Instagram](https://www.instagram.com/muhammad_hassanhafeez.dev/) · [Behance](https://www.behance.net/muhammadhassanhafeez) · [Upwork](https://www.upwork.com/freelancers/~0102bc13bd382f7504?mp_source=share) · [Freelancer](https://www.freelancer.com/u/PkSunny0) · [TikTok](https://www.tiktok.com/@muhammadhassanhafeez.dev)
 
