@@ -10,7 +10,7 @@
 
 **[Portfolio](https://muhammad-hassan-hafeez.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/muhammad-hassan-hafeez/) · [Email](mailto:sunnypk0312@gmail.com) · [WhatsApp](https://wa.me/923121529141)**
 
-Senior Flutter Developer · Android & iOS · Remote / relocation
+I turn complex product requirements into polished Flutter apps—from architecture and APIs to store release.
 
 </div>
 
@@ -20,7 +20,12 @@ Senior Flutter Developer · Android & iOS · Remote / relocation
   <img alt="3.5+ years documented experience, 12 published apps, one app with reported 100K+ downloads, two iOS store links" src="./generated/proof-dark.svg" width="840">
 </picture>
 
-I build production mobile products using Flutter, Dart, Firebase, REST APIs and AI integrations. My focus is maintainable architecture, responsive interfaces, reliable releases and real product needs.
+## I build mobile products people can actually use
+
+**Flutter engineer · Android + iOS · Product-minded delivery**
+
+From a 50 MB data bottleneck reduced to under 1 MB, to apps published on Google Play: I work across the full product cycle—architecture, crisp interfaces, APIs, performance, payments and release. The cards below map the work in the same visual language as GitHub contributions: small blocks, shipped steadily, adding up to products.
+
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./generated/career-dark.svg">
