@@ -110,62 +110,102 @@
     {
       "name": "Elements of AI",
       "issuer": "University of Helsinki & Reaktor",
-      "date": "2020-08-29",
-      "url": "https://certificates.mooc.fi/validate/qimlcc6ufc"
+      "date": "August 29, 2020",
+      "url": "https://certificates.mooc.fi/validate/qimlcc6ufc",
+      "type": "Online course",
+      "credentialType": "Certificate of Completion",
+      "id": "qimlcc6ufc",
+      "credits": "2 ECTS",
+      "description": "Foundations of artificial intelligence, machine learning, neural networks, probability, AI problem-solving and societal implications."
     },
     {
       "name": "AI Fluency: Framework and Foundations",
       "issuer": "Claude Academy",
-      "date": "2026-12-14",
-      "url": "https://academy.claude.com/verify/917e8f493ea2939b1aee36442a8da7dc"
+      "date": "December 14, 2026",
+      "url": "https://academy.claude.com/verify/917e8f493ea2939b1aee36442a8da7dc",
+      "type": "Online course",
+      "credentialType": "Course Completion Badge",
+      "id": "917e8f493ea2939b1aee36442a8da7dc",
+      "description": "Human–AI collaboration, AI fluency, responsible use and practical integration of AI into professional workflows."
     },
     {
       "name": "AI Capabilities and Limitations",
       "issuer": "Claude Academy",
-      "date": "2026-12-14",
-      "url": "https://academy.claude.com/verify/5392dc7c5a2cc70c1f07aa45cacfa3cd"
+      "date": "December 14, 2026",
+      "url": "https://academy.claude.com/verify/5392dc7c5a2cc70c1f07aa45cacfa3cd",
+      "type": "Online course",
+      "credentialType": "Course Completion Badge",
+      "id": "5392dc7c5a2cc70c1f07aa45cacfa3cd",
+      "description": "Modern AI capabilities, limitations, practical considerations and responsible use in software development."
     },
     {
       "name": "Building Effective Human-Agent Teams (Beta)",
       "issuer": "Claude Academy",
-      "date": "2026-12-14",
-      "url": "https://academy.claude.com/verify/4df381a804453201deb076785144b085"
+      "date": "December 14, 2026",
+      "url": "https://academy.claude.com/verify/4df381a804453201deb076785144b085",
+      "type": "Online course",
+      "credentialType": "Course Completion Badge",
+      "id": "4df381a804453201deb076785144b085",
+      "description": "Human–AI collaboration, AI agents and effective integration into professional workflows."
     },
     {
       "name": "Claude 101",
       "issuer": "Claude Academy",
-      "date": "2026-12-15",
-      "url": "https://academy.claude.com/verify/c5dba816a318c29dbd9902d2c9291b04"
+      "date": "December 15, 2026",
+      "url": "https://academy.claude.com/verify/c5dba816a318c29dbd9902d2c9291b04",
+      "type": "Online course",
+      "credentialType": "Course Completion Badge",
+      "id": "c5dba816a318c29dbd9902d2c9291b04",
+      "description": "Generative AI foundations, effective AI interaction and practical use of Claude in professional tasks."
     },
     {
       "name": "AI Fluency for Builders",
       "issuer": "Claude Academy",
-      "date": "2026-12-15",
-      "url": "https://academy.claude.com/verify/5371d71135f1a965f337c2bfa98991a4"
+      "date": "December 15, 2026",
+      "url": "https://academy.claude.com/verify/5371d71135f1a965f337c2bfa98991a4",
+      "type": "Online course",
+      "credentialType": "Course Completion Badge",
+      "id": "5371d71135f1a965f337c2bfa98991a4",
+      "description": "AI-assisted development, human–AI collaboration and responsible AI integration into software engineering."
     },
     {
       "name": "Claude Code 101",
       "issuer": "Claude Academy",
-      "date": "2026-12-15",
-      "url": "https://academy.claude.com/verify/13dd22dad5b51d599f8200d65c1ec7c7"
+      "date": "December 15, 2026",
+      "url": "https://academy.claude.com/verify/13dd22dad5b51d599f8200d65c1ec7c7",
+      "type": "Online course",
+      "credentialType": "Course Completion Badge",
+      "id": "13dd22dad5b51d599f8200d65c1ec7c7",
+      "description": "AI-assisted programming and intelligent coding workflows for professional software engineering."
     },
     {
       "name": "Getting Started with Generative AI",
       "issuer": "IBM SkillsBuild",
-      "date": "2026-12-15",
-      "url": "https://www.credly.com/go/LwAlQSNZ"
+      "date": "December 15, 2026",
+      "url": "https://www.credly.com/go/LwAlQSNZ",
+      "type": "Online course",
+      "credentialType": "Digital Badge",
+      "platform": "Credly",
+      "description": "Foundational generative AI concepts and practical applications."
     },
     {
       "name": "AI Literacy",
       "issuer": "IBM SkillsBuild",
-      "date": "2026-12-16",
-      "url": "https://www.credly.com/go/IGb7iDJW"
+      "date": "December 16, 2026",
+      "url": "https://www.credly.com/go/IGb7iDJW",
+      "type": "Online course",
+      "credentialType": "Digital Badge",
+      "platform": "Credly",
+      "description": "AI concepts, capabilities, practical applications, limitations and responsible use."
     },
     {
       "name": "The Fundamentals of Digital Marketing",
       "issuer": "Google Digital Unlocked",
       "date": "Pending confirmation",
-      "url": null
+      "url": null,
+      "type": "Online course",
+      "credentialType": "Course completion",
+      "description": "Foundational digital marketing and online business growth. Verification details are pending confirmation."
     }
   ],
   "socials": {

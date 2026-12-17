@@ -54,23 +54,147 @@ From a 50 MB data bottleneck reduced to under 1 MB, to apps published on Google 
 
 <img alt="Credentials across Claude Academy, IBM SkillsBuild, University of Helsinki and Google Digital Unlocked" src="./generated/learning-dark.svg" width="100%">
 
-<details>
-<summary><b>Credential details and verification links</b></summary>
+## Licenses, certifications & professional qualifications
 
-| Qualification | Issuer | Verification |
-|:--|:--|:--|
-| Elements of AI | University of Helsinki & Reaktor | [Verify](https://certificates.mooc.fi/validate/qimlcc6ufc) |
-| AI Fluency: Framework and Foundations | Claude Academy | [Verify](https://academy.claude.com/verify/917e8f493ea2939b1aee36442a8da7dc) |
-| AI Capabilities and Limitations | Claude Academy | [Verify](https://academy.claude.com/verify/5392dc7c5a2cc70c1f07aa45cacfa3cd) |
-| Building Effective Human-Agent Teams (Beta) | Claude Academy | [Verify](https://academy.claude.com/verify/4df381a804453201deb076785144b085) |
-| Claude 101 | Claude Academy | [Verify](https://academy.claude.com/verify/c5dba816a318c29dbd9902d2c9291b04) |
-| AI Fluency for Builders | Claude Academy | [Verify](https://academy.claude.com/verify/5371d71135f1a965f337c2bfa98991a4) |
-| Claude Code 101 | Claude Academy | [Verify](https://academy.claude.com/verify/13dd22dad5b51d599f8200d65c1ec7c7) |
-| Getting Started with Generative AI | IBM SkillsBuild | [Verify](https://www.credly.com/go/LwAlQSNZ) |
-| AI Literacy | IBM SkillsBuild | [Verify](https://www.credly.com/go/IGb7iDJW) |
-| The Fundamentals of Digital Marketing | Google Digital Unlocked | Pending |
+**Credential holder:** Muhammad Hassan Hafeez · **[LinkedIn](https://www.linkedin.com/in/muhammad-hassan-hafeez/)** · **[GitHub](https://github.com/pksunny)**
+
+<details>
+<summary><b>01. Elements of AI</b> — University of Helsinki & Reaktor</summary>
+
+**Issuer:** University of Helsinki & Reaktor
+**Type:** Online course · Certificate of Completion
+**Issued:** August 29, 2020
+**Academic credits:** 2 ECTS
+**Credential ID:** qimlcc6ufc
+**Verification:** [Open credential](https://certificates.mooc.fi/validate/qimlcc6ufc)
+
+Foundations of artificial intelligence, machine learning, neural networks, probability, AI problem-solving and societal implications.
 
 </details>
+
+<details>
+<summary><b>02. AI Fluency: Framework and Foundations</b> — Claude Academy</summary>
+
+**Issuer:** Claude Academy
+**Type:** Online course · Course Completion Badge
+**Issued:** December 14, 2026
+**Credential ID:** 917e8f493ea2939b1aee36442a8da7dc
+**Verification:** [Open credential](https://academy.claude.com/verify/917e8f493ea2939b1aee36442a8da7dc)
+
+Human–AI collaboration, AI fluency, responsible use and practical integration of AI into professional workflows.
+
+</details>
+
+<details>
+<summary><b>03. AI Capabilities and Limitations</b> — Claude Academy</summary>
+
+**Issuer:** Claude Academy
+**Type:** Online course · Course Completion Badge
+**Issued:** December 14, 2026
+**Credential ID:** 5392dc7c5a2cc70c1f07aa45cacfa3cd
+**Verification:** [Open credential](https://academy.claude.com/verify/5392dc7c5a2cc70c1f07aa45cacfa3cd)
+
+Modern AI capabilities, limitations, practical considerations and responsible use in software development.
+
+</details>
+
+<details>
+<summary><b>04. Building Effective Human-Agent Teams (Beta)</b> — Claude Academy</summary>
+
+**Issuer:** Claude Academy
+**Type:** Online course · Course Completion Badge
+**Issued:** December 14, 2026
+**Credential ID:** 4df381a804453201deb076785144b085
+**Verification:** [Open credential](https://academy.claude.com/verify/4df381a804453201deb076785144b085)
+
+Human–AI collaboration, AI agents and effective integration into professional workflows.
+
+</details>
+
+<details>
+<summary><b>05. Claude 101</b> — Claude Academy</summary>
+
+**Issuer:** Claude Academy
+**Type:** Online course · Course Completion Badge
+**Issued:** December 15, 2026
+**Credential ID:** c5dba816a318c29dbd9902d2c9291b04
+**Verification:** [Open credential](https://academy.claude.com/verify/c5dba816a318c29dbd9902d2c9291b04)
+
+Generative AI foundations, effective AI interaction and practical use of Claude in professional tasks.
+
+</details>
+
+<details>
+<summary><b>06. AI Fluency for Builders</b> — Claude Academy</summary>
+
+**Issuer:** Claude Academy
+**Type:** Online course · Course Completion Badge
+**Issued:** December 15, 2026
+**Credential ID:** 5371d71135f1a965f337c2bfa98991a4
+**Verification:** [Open credential](https://academy.claude.com/verify/5371d71135f1a965f337c2bfa98991a4)
+
+AI-assisted development, human–AI collaboration and responsible AI integration into software engineering.
+
+</details>
+
+<details>
+<summary><b>07. Claude Code 101</b> — Claude Academy</summary>
+
+**Issuer:** Claude Academy
+**Type:** Online course · Course Completion Badge
+**Issued:** December 15, 2026
+**Credential ID:** 13dd22dad5b51d599f8200d65c1ec7c7
+**Verification:** [Open credential](https://academy.claude.com/verify/13dd22dad5b51d599f8200d65c1ec7c7)
+
+AI-assisted programming and intelligent coding workflows for professional software engineering.
+
+</details>
+
+<details>
+<summary><b>08. Getting Started with Generative AI</b> — IBM SkillsBuild</summary>
+
+**Issuer:** IBM SkillsBuild
+**Type:** Online course · Digital Badge
+**Issued:** December 15, 2026
+**Credential platform:** Credly
+**Verification:** [Open credential](https://www.credly.com/go/LwAlQSNZ)
+
+Foundational generative AI concepts and practical applications.
+
+</details>
+
+<details>
+<summary><b>09. AI Literacy</b> — IBM SkillsBuild</summary>
+
+**Issuer:** IBM SkillsBuild
+**Type:** Online course · Digital Badge
+**Issued:** December 16, 2026
+**Credential platform:** Credly
+**Verification:** [Open credential](https://www.credly.com/go/IGb7iDJW)
+
+AI concepts, capabilities, practical applications, limitations and responsible use.
+
+</details>
+
+<details>
+<summary><b>10. The Fundamentals of Digital Marketing</b> — Google Digital Unlocked</summary>
+
+**Issuer:** Google Digital Unlocked
+**Type:** Online course · Course completion
+**Issued:** Pending confirmation
+**Verification:** Pending confirmation
+
+Foundational digital marketing and online business growth. Verification details are pending confirmation.
+
+</details>
+
+### Qualification summary
+
+- University of Helsinki & Reaktor: **1**
+- Claude Academy (Anthropic): **6**
+- IBM SkillsBuild: **2**
+- Google Digital Unlocked: **1**
+- **Total: 10 qualifications · 9 AI-related · 1 digital marketing**
 
 ### Open source & web work
 
