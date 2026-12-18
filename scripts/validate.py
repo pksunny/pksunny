@@ -7,6 +7,7 @@ from xml.etree import ElementTree as ET
 from PIL import Image, ImageChops, ImageFont, ImageStat
 import json
 import os
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 D = ROOT / "generated"
@@ -31,6 +32,7 @@ class GridParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.assets = set()
         self.links = Counter()
+        self.anchors = set()
         self.images = []
         self.stack = []
 
@@ -40,7 +42,11 @@ class GridParser(HTMLParser):
         if tag in {"p", "a", "picture"}:
             self.stack.append(tag)
         if tag == "a":
-            self.links[attrs["href"]] += 1
+            if "href" in attrs:
+                self.links[attrs["href"]] += 1
+            else:
+                assert re.fullmatch(r"profile-[a-z0-9-]+",attrs["name"]) and attrs["name"] not in self.anchors
+                self.anchors.add(attrs["name"])
         if tag in {"source", "img"}:
             assert self.stack[-1:] == ["picture"], tag
             relative = attrs["srcset" if tag=="source" else "src"]
@@ -70,7 +76,17 @@ preserved={cfg["portfolio"],cfg["linkedin"],cfg["whatsapp"],"mailto:"+cfg["email
 preserved.update(p[k] for p in cfg["projects"] for k in ("android","ios") if p.get(k) and (k != "android" or p.get("androidAvailable", True)))
 preserved.update(c["url"] for c in cfg["credentials"] if c.get("url"))
 assert preserved.issubset(parser.links), sorted(preserved-set(parser.links))
-assert not any(not url.startswith(("https://", "mailto:")) for url in parser.links)
+for url in parser.links:
+    assert url.startswith(("https://", "mailto:")) or (url.startswith("#") and url[1:] in parser.anchors), url
+for slug,key,name in (("play","android","Live Play Store Apps"),("apple","ios","Live App Store Apps")):
+    assert parser.links[f"#profile-{slug}-apps"] == 1
+    expected=[app for app in cfg["projects"] if app.get(key) and (key!="android" or app.get("androidAvailable",True))]
+    for app in expected:
+        assert parser.links[app[key]]==1, f"Expected one full-width store tile for {app[key]}"
+    asset=(D/f"proof-{slug}-dark.svg").read_text()
+    assert f">{len(expected)}</text>" in asset and name in asset
+for path in [ROOT/"README.md", *D.glob("*.svg")]:
+    assert not re.search(r"(?i)(?:\b50\s*MB|\b1\s*MB|\bCV[-\s]reported)",path.read_text()), path
 
 for filename in parser.assets:
     p=D/filename
@@ -96,7 +112,7 @@ for filename in parser.assets:
             delta = ImageChops.difference(im.convert("RGB"), png.convert("RGB"))
             assert sum(ImageStat.Stat(delta).mean) < 5, "Final portrait doesn't return to static state"
 for theme in ("dark","light"):
-    img=Image.open(D/f"hero-retina-{theme}.png").convert("RGB")
+    img=Image.open(D/f"hero-mhh-retina-{theme}.png").convert("RGB")
     portrait=img.crop((68,175,568,675))
     assert len(portrait.getcolors(500)) >= 5, "Missing portrait grid tones"
 print(f"Validated {len(parser.images)} tiles; {len(parser.assets)} assets, {sum(parser.links.values())} clickable images, all configured destinations, and both animated portraits.")
