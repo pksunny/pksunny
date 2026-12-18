@@ -1,60 +1,59 @@
 {
   "username": "pksunny",
   "name": "Muhammad Hassan Hafeez",
-  "role": "Senior Flutter Developer",
+  "role": "Senior Flutter Engineer",
   "location": "Rawalpindi, Pakistan",
-  "availability": "Open to work · Remote / relocation",
+  "availability": "Open to full-time roles and client projects. Remote or relocation.",
   "portfolio": "https://muhammad-hassan-hafeez.vercel.app/",
   "email": "sunnypk0312@gmail.com",
   "linkedin": "https://www.linkedin.com/in/muhammad-hassan-hafeez/",
   "whatsapp": "https://wa.me/923121529141",
   "projects": [
     {
-      "name": "Light of Islam",
+      "name": "Islam: Quran, Dua, Qibla, Azan",
       "category": "Faith & lifestyle",
-      "description": "Quran, prayer tools and Qibla guidance.",
-      "downloads": "100K+",
+      "description": "Quran reading, prayer times, duas and Qibla guidance.",
       "android": "https://play.google.com/store/apps/details?id=com.quran.quranlearn.learnislam.islamiclight.zakatcalculator.tasbeehcounter.suplicationsduas.greetingsofislam.qiblafinder",
-      "ios": null
+      "ios": null,
+      "googlePlayTier": "100K+"
     },
     {
-      "name": "AI Photo Enhancer",
+      "name": "AI Photo Enhancer & BG Remover",
       "category": "AI imaging",
-      "description": "Upscaling, restoration and background removal.",
-      "downloads": "10K+",
+      "description": "Restore or upscale photos and remove backgrounds.",
       "android": "https://play.google.com/store/apps/details?id=com.photoenhancer.upscale.restore.photoeditor",
-      "ios": null
+      "ios": null,
+      "googlePlayTier": "10K+"
     },
     {
       "name": "Notes: To Do List & Reminders",
       "category": "Productivity",
-      "description": "Take notes, organize to-dos, set reminders and record voice memos.",
-      "downloads": "10K+",
+      "description": "Take notes, track to-dos, set reminders and record voice memos.",
       "android": "https://play.google.com/store/apps/details?id=com.notes.reminders.todolist.notepad",
       "ios": "https://apps.apple.com/us/app/notes-to-do-list-reminders/id6761751108",
-      "iosName": "Notes: To do list & Reminders"
+      "iosName": "Notes: To do list & Reminders",
+      "googlePlayTier": "10K+"
     },
     {
-      "name": "Weight Loss: Calorie Tracker",
+      "name": "Weight Loss - Calorie Tracker",
       "category": "Health & fitness",
-      "description": "Calorie tracking, meal plans and workouts.",
-      "downloads": "10K+",
+      "description": "Track calories and plan meals and workouts.",
       "android": "https://play.google.com/store/apps/details?id=com.caloriecounter.workoutapp.weightloss",
-      "ios": null
+      "ios": null,
+      "googlePlayTier": "10K+"
     },
     {
-      "name": "AI Smart Reminder",
+      "name": "AI Reminder App & To Do List",
       "category": "Productivity",
-      "description": "Smart reminders and daily planning.",
-      "downloads": "5K+",
+      "description": "Organize tasks and reminders in one planner.",
       "android": "https://play.google.com/store/apps/details?id=com.smartremider.dailyplanners.setreminder",
-      "ios": null
+      "ios": null,
+      "googlePlayTier": "5K+"
     },
     {
-      "name": "Water Tracker",
+      "name": "Water Reminder - Drink Enough",
       "category": "Health",
-      "description": "Hydration goals and drink reminders.",
-      "downloads": "5K+",
+      "description": "Set hydration goals and keep track of daily water intake.",
       "android": "https://play.google.com/store/apps/details?id=com.waterreminder.watertracker.hydrated",
       "androidAvailable": false,
       "ios": "https://apps.apple.com/us/app/water-reminder-drink-enough/id6799068269",
@@ -63,50 +62,50 @@
     {
       "name": "Teleprompter Video & Scripts",
       "category": "Creator tools",
-      "description": "Video recording and script assistance.",
-      "downloads": null,
+      "description": "Read a script while recording video.",
       "android": "https://play.google.com/store/apps/details?id=com.cuevera.video.teleprompter",
-      "ios": null
+      "ios": null,
+      "googlePlayTier": "500+"
     },
     {
       "name": "Video to MP3 & Video Trimmer",
       "category": "Media tools",
-      "description": "Video trimming and audio conversion.",
-      "downloads": null,
+      "description": "Extract audio from a video or trim the original clip.",
       "android": "https://play.google.com/store/apps/details?id=com.mediacut.videotomp3",
-      "ios": null
+      "ios": null,
+      "googlePlayTier": "100+"
     },
     {
-      "name": "AI Headshot Generator",
+      "name": "AI Headshot Generator & Photo",
       "category": "AI imaging",
-      "description": "AI-generated professional headshots.",
-      "downloads": null,
+      "description": "Create headshot-style images from uploaded photos.",
       "android": "https://play.google.com/store/apps/details?id=com.headshots.faceapp.photos.profile",
-      "ios": null
+      "ios": null,
+      "googlePlayTier": "100+"
     },
     {
-      "name": "Text Scanner: PDF & QR Scanner",
+      "name": "OCR text to image: Pdf Scanner",
       "category": "Productivity",
-      "description": "OCR, PDF and QR scanning.",
-      "downloads": null,
+      "description": "Scan documents and extract text from images.",
       "android": "https://play.google.com/store/apps/details?id=com.maab.textscannerai",
-      "ios": null
+      "ios": null,
+      "googlePlayTier": "100+"
     },
     {
       "name": "Fly Quotes: Inspire & Motivate",
       "category": "Lifestyle",
-      "description": "Daily quotes and motivation.",
-      "downloads": null,
+      "description": "Discover short quotes and daily inspiration.",
       "android": "https://play.google.com/store/apps/details?id=flyquotes.com",
-      "ios": null
+      "ios": null,
+      "googlePlayTier": "50+"
     },
     {
-      "name": "Fitness App: Home Workout",
+      "name": "Home Workout: AI Fitness Plan",
       "category": "Health & fitness",
-      "description": "Workout routines and planning.",
-      "downloads": null,
+      "description": "Follow workout routines and plan training at home.",
       "android": "https://play.google.com/store/apps/details?id=com.fitness.workout.homeworkout.planner",
-      "ios": null
+      "ios": null,
+      "googlePlayTier": "10+"
     }
   ],
   "credentials": [
@@ -204,11 +203,32 @@
     {
       "name": "The Fundamentals of Digital Marketing",
       "issuer": "Google Digital Unlocked",
-      "date": "Pending confirmation",
+      "date": "",
       "url": null,
       "type": "Online course",
       "credentialType": "Course completion",
-      "description": "Foundational digital marketing and online business growth. Verification details are pending confirmation."
+      "description": "Foundational digital marketing and online business growth."
+    },
+    {
+      "name": "Introduction to Claude Cowork",
+      "issuer": "Claude Academy",
+      "date": "Dec 18, 2026",
+      "url": "https://academy.claude.com/verify/4ad9c4542769ff7a0841ed0256f8ee9e",
+      "type": "Course completion badge"
+    },
+    {
+      "name": "Introduction to Claude Tag",
+      "issuer": "Claude Academy",
+      "date": "Dec 18, 2026",
+      "url": "https://academy.claude.com/verify/838dde6fb3d95ccdcb37ce71d59b614e",
+      "type": "Course completion badge"
+    },
+    {
+      "name": "Claude Platform 101",
+      "issuer": "Claude Academy",
+      "date": "Dec 18, 2026",
+      "url": "https://academy.claude.com/verify/fd64f62479999c68cd5e083b12322269",
+      "type": "Course completion badge"
     }
   ],
   "socials": {
@@ -240,6 +260,120 @@
       "detail": "Built Flutter screens and connected them to backend services."
     }
   ],
-  "experienceYears": "4+",
-  "totalInstalls": "200K+"
+  "heroSubtitle": "I build Flutter apps for Android and iOS.",
+  "storeTiersChecked": "2026-12-18",
+  "capabilities": [
+    {
+      "title": "Flutter and Dart",
+      "detail": "Build cross-platform features and responsive Android and iOS interfaces.",
+      "tag": "MOBILE"
+    },
+    {
+      "title": "App architecture",
+      "detail": "Separate UI, state and data. Use BLoC or Riverpod where the feature calls for it.",
+      "tag": "DESIGN"
+    },
+    {
+      "title": "Firebase and REST",
+      "detail": "Connect app screens to APIs, Firebase services and push notifications.",
+      "tag": "INTEGRATION"
+    },
+    {
+      "title": "Performance and AI features",
+      "detail": "Work with rendering, asynchronous processing and AI services inside mobile products.",
+      "tag": "ENGINEERING"
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "One product, both mobile stores",
+      "kicker": "PUBLIC PRODUCT WALKTHROUGH",
+      "context": "Notes, to-dos, reminders and voice memos belong in one place.",
+      "approach": "Compare the same workflow on Android and iOS through both public listings.",
+      "detail": "Both listings describe the notes and reminder workflow and show the interface.",
+      "flow": [
+        "Capture",
+        "Organize",
+        "Remember"
+      ],
+      "links": [
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/us/app/notes-to-do-list-reminders/id6761751108"
+        },
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.notes.reminders.todolist.notepad"
+        }
+      ]
+    },
+    {
+      "title": "Interaction and state in Flutter",
+      "kicker": "PUBLIC CODE EXAMPLES",
+      "context": "Small UI examples make interaction states easier to inspect.",
+      "approach": "Trace the delete-and-undo snackbar, or compare setState and ValueNotifier.",
+      "detail": "Read the code and follow the examples without needing a private repository.",
+      "flow": [
+        "Input",
+        "State",
+        "Feedback"
+      ],
+      "links": [
+        {
+          "label": "Flutter code",
+          "url": "https://github.com/pksunny/flutter-ui-and-animations"
+        }
+      ]
+    },
+    {
+      "title": "A generated portfolio on GitHub",
+      "kicker": "PUBLIC IMPLEMENTATION",
+      "context": "Maintain one profile across different themes and motion preferences.",
+      "approach": "Structured data feeds reusable card templates. GitHub Actions refreshes the contribution display.",
+      "detail": "The repository contains the generator, validation and separate static variants.",
+      "flow": [
+        "Data",
+        "Render",
+        "Validate"
+      ],
+      "links": [
+        {
+          "label": "Generator",
+          "url": "https://github.com/pksunny/pksunny/tree/main/scripts"
+        }
+      ]
+    }
+  ],
+  "lifecycle": [
+    {
+      "title": "Define the feature",
+      "detail": "Clarify the workflow and identify the inputs and failure cases."
+    },
+    {
+      "title": "Build the flow",
+      "detail": "Connect the Flutter UI, state and service boundaries."
+    },
+    {
+      "title": "Check behavior",
+      "detail": "Check real device flows and the edge cases that matter for release."
+    },
+    {
+      "title": "Release and support",
+      "detail": "Prepare the store build and trace issues after release."
+    }
+  ],
+  "selectedRepositories": [
+    {
+      "title": "Flutter UI & Animations",
+      "detail": "Flutter examples for UI behavior, state and motion.",
+      "url": "https://github.com/pksunny/flutter-ui-and-animations"
+    },
+    {
+      "title": "Profile Generator",
+      "detail": "Structured content, themed card rendering and validation.",
+      "url": "https://github.com/pksunny/pksunny"
+    }
+  ],
+  "contactHeadline": "Let’s talk about your mobile product.",
+  "contactDetail": "Open to senior Flutter roles and mobile product projects."
 }
