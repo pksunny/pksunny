@@ -147,7 +147,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pksunny"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./generated/activity-light-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./generated/activity-dark-still.svg"><source media="(prefers-color-scheme: light)" srcset="./generated/activity-light.svg"><img alt="GitHub activity. Public repositories 9; stars 61; followers 31; contributions 416; current streak 3; longest streak 12. Click for GitHub contribution history." width="100%" src="./generated/activity-dark.svg"></picture></a>
+  <a href="https://github.com/pksunny"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./generated/activity-light-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./generated/activity-dark-still.svg"><source media="(prefers-color-scheme: light)" srcset="./generated/activity-light.svg"><img alt="GitHub activity. Public repositories 9; stars 61; followers 31; contributions 417; current streak 3; longest streak 12. Click for GitHub contribution history." width="100%" src="./generated/activity-dark.svg"></picture></a>
 </p>
 
 <p align="center">
