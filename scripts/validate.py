@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Validate every generated asset and the README contract, with no network."""
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+from xml.etree import ElementTree as ET
+from PIL import Image, ImageChops, ImageStat
+import json
+
+ROOT = Path(__file__).resolve().parents[1]
+D = ROOT / "generated"
+SVG = "{http://www.w3.org/2000/svg}"
+
+class GridParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.assets = set()
+        self.links = Counter()
+        self.images = []
+        self.stack = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        assert tag in {"p", "a", "picture", "source", "img"}, f"Unexpected tag {tag}"
+        if tag in {"p", "a", "picture"}:
+            self.stack.append(tag)
+        if tag == "a":
+            self.links[attrs["href"]] += 1
+        if tag in {"source", "img"}:
+            assert self.stack[-1:] == ["picture"], tag
+            relative = attrs["srcset" if tag=="source" else "src"]
+            assert relative.startswith("./generated/"), relative
+            filename = relative.split("/")[-1]
+            assert filename and (D/filename).is_file(), filename
+            self.assets.add(filename)
+        if tag == "img":
+            assert attrs.get("alt") and len(attrs["alt"]) > 8, attrs
+            assert attrs.get("width") in {"48%", "100%"}, attrs
+            self.images.append(attrs["src"])
+
+    def handle_endtag(self, tag):
+        assert self.stack.pop() == tag, tag
+
+    def handle_data(self, data):
+        assert not data.strip(), f"Visible text escaped grid: {data!r}"
+
+parser=GridParser()
+parser.feed((ROOT/"README.md").read_text())
+assert not parser.stack
+assert len(parser.images) >= 50, len(parser.images)
+assert len(parser.assets) == len(parser.images)*4, "Each image needs dark/light and motion/still assets"
+assert parser.assets == {p.name for p in D.iterdir() if p.is_file()}, "Missing or orphan generated assets"
+cfg=json.loads((ROOT/"profile.json").read_text())
+preserved={cfg["portfolio"],cfg["linkedin"],cfg["whatsapp"],"mailto:"+cfg["email"],*cfg["socials"].values()}
+preserved.update(p[k] for p in cfg["projects"] for k in ("android","ios") if p.get(k))
+preserved.update(c["url"] for c in cfg["credentials"] if c.get("url"))
+assert preserved.issubset(parser.links), sorted(preserved-set(parser.links))
+assert not any(not url.startswith(("https://", "mailto:")) for url in parser.links)
+
+for filename in parser.assets:
+    p=D/filename
+    if p.suffix==".svg":
+        tree=ET.parse(p).getroot()
+        assert tree.tag==SVG+"svg", filename
+        assert tree.find(SVG+"title") is not None, filename
+        tags={node.tag.removeprefix(SVG) for node in tree.iter()}
+        assert not tags.intersection({"script","foreignObject","image","iframe"}), filename
+        assert bool(tags.intersection({"animate","animateTransform"})) != filename.endswith("-still.svg"), filename
+        assert p.stat().st_size < 40_000, filename
+    elif p.suffix==".gif":
+        with Image.open(p) as im, Image.open(p.with_suffix(".png")) as png:
+            assert im.size == png.size == (760,305), filename
+            assert 20 < im.n_frames < 60 and p.stat().st_size < 225_000, filename
+            assert "loop" not in im.info, filename
+            delta = ImageChops.difference(im.convert("RGB"), png.convert("RGB"))
+            assert sum(ImageStat.Stat(delta).mean) < 5, "First frame differs unexpectedly from visible fallback"
+            im.seek(im.n_frames // 2)
+            assert ImageChops.difference(im.convert("RGB"),png.convert("RGB")).getbbox(), "No visible animation"
+            im.seek(im.n_frames - 1)
+            delta = ImageChops.difference(im.convert("RGB"), png.convert("RGB"))
+            assert sum(ImageStat.Stat(delta).mean) < 5, "Final portrait doesn't return to static state"
+for theme in ("dark","light"):
+    img=Image.open(D/f"hero-{theme}.png").convert("RGB")
+    portrait=img.crop((27,70,227,270))
+    assert len(portrait.getcolors(500)) >= 5, "Missing portrait grid tones"
+print(f"Validated {len(parser.images)} tiles; {len(parser.assets)} assets, {sum(parser.links.values())} clickable images, all configured destinations, and both animated portraits.")

@@ -1,0 +1,345 @@
+#!/usr/bin/env python3
+"""Render a GitHub-native contribution grid. All visible copy is in local assets."""
+from __future__ import annotations
+
+import html
+import json
+from pathlib import Path
+import sys
+import os
+import textwrap
+from urllib.parse import urlparse
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "generated"
+ASSETS = ROOT / "assets"
+THEMES = {
+    "dark": dict(bg="#091619", panel="#102529", line="#234044", ink="#ECFCF8",
+                 muted="#ABCAC6", accent="#41E8CF", warm="#F0CF93",
+                 levels=("#102A2D", "#184248", "#227C78", "#32AE9C", "#72FFE5")),
+    "light": dict(bg="#EEF8F4", panel="#FCFFFD", line="#B7D5CD", ink="#102A29",
+                  muted="#365B57", accent="#026D61", warm="#745117",
+                  levels=("#DFEFE9", "#BAE2D5", "#7FC9B5", "#359F8B", "#076C60")),
+}
+FONT_DIR = Path(os.environ.get("PROFILE_FONT_DIR","/usr/share/fonts/truetype/dejavu"))
+SANS = FONT_DIR / "DejaVuSans.ttf"
+BOLD = FONT_DIR / "DejaVuSans-Bold.ttf"
+MONO = FONT_DIR / "DejaVuSansMono.ttf"
+W = 760
+SMALL = 368
+ESC = html.escape
+
+
+def font(size: int, kind: str):
+    family = {"bold": BOLD, "mono": MONO, "sans": SANS}[kind]
+    return ImageFont.truetype(family, size)
+
+
+def checked_href(url: str):
+    parsed = urlparse(url)
+    if parsed.scheme == "mailto" and parsed.path and "@" in parsed.path:
+        return ESC(url, quote=True)
+    if parsed.scheme == "https" and parsed.hostname and not parsed.username and not parsed.password:
+        return ESC(url, quote=True)
+    raise ValueError(f"Unsupported link: {url!r}")
+
+
+def write(path: Path, content: bytes):
+    if not path.exists() or path.read_bytes() != content:
+        path.write_bytes(content)
+
+
+def rect(x, y, w, h, color, radius=0, extra=""):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{color}" {extra}/>'
+
+
+def text(x, y, value, size, fill, kind="sans", extra=""):
+    family = "monospace" if kind == "mono" else "Arial,Helvetica,sans-serif"
+    weight = 800 if kind == "bold" else 400
+    return f'<text x="{x}" y="{y}" font-family="{family}" font-size="{size}" font-weight="{weight}" fill="{fill}" {extra}>{ESC(str(value))}</text>'
+
+
+def lines(x, y, value, width, size, fill, kind="sans", step=None):
+    return "".join(text(x, y + (step or size + 5) * i, s, size, fill, kind)
+                   for i, s in enumerate(textwrap.wrap(value, width, break_long_words=False,
+                                                        break_on_hyphens=False)))
+
+
+def motion(kind, w, h, t, idx):
+    # Finite distinctly paced sequences. No global opacity fades or rapid flashes.
+    y = h - 8
+    delay = f"{.13 + (idx % 7) * .08:.2f}s"
+    accent = t["accent"]
+    if kind == "work":
+        return "".join(
+            f'<rect x="{15 + j * 10}" y="{y-7}" width="6" height="6" rx="1" fill="{accent}" opacity=".52"><animate attributeName="opacity" values=".52;1;.52" dur=".8s" begin="{.2 + (j * .10):.2f}s" fill="freeze"/></rect>'
+            for j in range(8))
+    if kind == "proof":
+        length = w - 48
+        return f'<path d="M24 {y}h{length}" stroke="{accent}" stroke-width="2" opacity=".68" stroke-dasharray="{length}" stroke-dashoffset="{length}"><animate attributeName="stroke-dashoffset" values="{length};0" dur="1.25s" begin="{delay}" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".22 .9 .26 1"/></path>'
+    if kind == "activity":
+        return f'<rect x="20" y="{y-3}" width="25" height="3" rx="1" fill="{accent}" opacity=".7"><animateTransform attributeName="transform" type="translate" values="0 0;{w-65} 0" dur="1.8s" begin="{delay}" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".3 .65 .3 1"/></rect>'
+    return f'<rect x="14" y="{y-2}" width="16" height="2" rx="1" fill="{accent}" opacity=".75"><animate attributeName="width" values="16;{min(105, w-30)}" dur="1s" begin="{delay}" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".15 .65 .3 1"/></rect>'
+
+
+def frame(w, h, t, caption, body, active="", idx=0):
+    grid = '<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="{{LINE}}" stroke-opacity=".48" stroke-width=".65"/></pattern>'.replace("{{LINE}}", t["line"])
+    base = (rect(1, 1, w-2, h-2, t["bg"], 14, f'stroke="{t["line"]}"')
+            + rect(2, 2, w-4, h-4, "url(#grid)", 13))
+    ticks = "".join(rect(w - 66 + 9*i, 11, 5, 5, c, 1)
+                    for i, c in enumerate(t["levels"])) if w >= 300 else ""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">'
+            f'<title>{ESC(caption)}</title><defs>{grid}</defs>{base}{ticks}{body}'
+            f'{motion(active,w,h,t,idx) if active else ""}</svg>')
+
+
+def hero_image(pixels, theme, p, frame_index=None):
+    assert len(pixels) == 1600 and all(isinstance(v, int) and 0 <= v <= 255 for v in pixels)
+    t = THEMES[theme]
+    h = 305
+    im = Image.new("RGB", (W, h), t["bg"])
+    draw = ImageDraw.Draw(im)
+    for x in range(17, W-13, 18):
+        draw.line((x, 2, x, h-3), fill=t["panel"])
+    for y in range(17, h-13, 18):
+        draw.line((2, y, W-3, y), fill=t["panel"])
+    draw.rounded_rectangle((1,1,W-2,h-2), radius=13, outline=t["line"], width=2)
+    draw.rectangle((18, 49, W-19, 49), fill=t["line"])
+    draw.rounded_rectangle((22,65,231,274), radius=10, fill=t["panel"], outline=t["line"], width=2)
+    draw.rounded_rectangle((520,15,735,39), radius=8, fill=t["panel"], outline=t["line"])
+    draw.rectangle((532,24,539,31), fill=t["accent"])
+    draw.text((549, 22), "AVAILABLE FOR WORK", fill=t["accent"], font=font(12,"mono"))
+    draw.text((23,20), "MH / MOBILE ENGINEERING", fill=t["accent"], font=font(15,"mono"))
+    draw.text((259,69), p["role"].upper(), fill=t["accent"], font=font(19,"mono"))
+    name_lines=(p["name"].split(" ",1)+[""])[:2]
+    for start,line in zip((95,144),name_lines):
+        size=47
+        while size>24 and draw.textlength(line,font=font(size,"bold"))>470:
+            size-=1
+        draw.text((256,start), line, fill=t["ink"], font=font(size,"bold"))
+    draw.text((259,209), "Production Flutter apps for Android & iOS.", fill=t["ink"], font=font(21,"sans"))
+    draw.text((259,245), "PAKISTAN  /  REMOTE OR RELOCATION", fill=t["muted"], font=font(16,"mono"))
+    draw.text((259,275), "ARCHITECTURE  •  PERFORMANCE  •  RELEASE", fill=t["accent"], font=font(16,"mono"))
+    for i, val in enumerate(pixels):
+        x, y = i % 40, i // 40
+        level = min(4, val // 52)
+        if frame_index is not None:
+            # Smooth diagonal scanner advances over an already-visible portrait.
+            phase = (x * .7 + y * .9) - (-7 + frame_index * 2.3)
+            if 0 <= phase < 8 and level > 0:
+                level = min(4, level + (2 if phase < 3 else 1))
+        draw.rectangle((27 + x*5,70 + y*5,30 + x*5,73 + y*5), fill=t["levels"][level])
+    for i in range(41):
+        x = 242+i*12
+        color = t["accent"] if frame_index is not None and i <= frame_index*1.4 else t["line"]
+        draw.rectangle((x, 299, x+6, 301), fill=color)
+    return im
+
+
+def generate_hero(cfg, pixels):
+    for theme in THEMES:
+        import io
+        base = hero_image(pixels, theme, cfg)
+        bio = io.BytesIO()
+        base.save(bio, "PNG", optimize=True)
+        write(OUT / f"hero-{theme}.png", bio.getvalue())
+        frames = [base] + [hero_image(pixels, theme, cfg, i) for i in range(35)] + [base]
+        motion_out = io.BytesIO()
+        # No looping: the complete portrait is in frame 1 and the final frame.
+        frames[0].save(motion_out, "GIF", save_all=True, append_images=frames[1:],
+                       duration=[180]+[55]*35+[1000], optimize=True, disposal=1)
+        write(OUT / f"hero-{theme}.gif", motion_out.getvalue())
+
+
+class Deck:
+    def __init__(self):
+        self.markup = ['<!-- Generated by scripts/generate.py. Edit profile.json and the generator. -->']
+        self.expected = {"hero-dark.png", "hero-light.png", "hero-dark.gif", "hero-light.gif"}
+        self.i = 0
+
+    def pic(self, name, alt, width, link=None, hero=False):
+        def asset(theme, still=False):
+            suffix = ("png" if still else "gif") if hero else "svg"
+            return f"./generated/{name}-{theme}{'-still' if still and not hero else ''}.{suffix}"
+
+        alt = ESC(alt, quote=True)
+        sources = (
+            f'<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="{asset("light",True)}">',
+            f'<source media="(prefers-reduced-motion: reduce)" srcset="{asset("dark",True)}">',
+            f'<source media="(prefers-color-scheme: light)" srcset="{asset("light")}">',
+        )
+        image = f'<picture>{"".join(sources)}<img alt="{alt}" width="{width}" src="{asset("dark")}"></picture>'
+        return f'<a href="{checked_href(link)}">{image}</a>' if link else image
+
+    def card(self, name, w, h, alt, body, kind, width="100%", link=None):
+        self.i += 1
+        for theme, t in THEMES.items():
+            for suffix, active in (("", kind), ("-still", "")):
+                filename = f"{name}-{theme}{suffix}.svg"
+                self.expected.add(filename)
+                write(OUT / filename, frame(w,h,t,alt,body(t),active,self.i).encode())
+        return self.pic(name, alt, width, link)
+
+    def row(self, *cards):
+        self.markup.append('<p align="center">\n  ' + '\n  '.join(cards) + '\n</p>')
+
+    def title(self, slug, code, title, blurb):
+        return self.card(slug, W, 117, f"{title}. {blurb}", lambda t:
+                         text(24,28,code,16,t["accent"],"mono")
+                         + text(24,66,title,34,t["ink"],"bold")
+                         + text(25,94,blurb,19,t["muted"]), "trace")
+
+    def link(self, slug, label, detail, url):
+        return self.card(slug, SMALL, 80, f"{label}: {detail}", lambda t:
+                         rect(15,16,38,38,t["panel"],7)
+                         + text(24,43,"↗",23,t["accent"],"bold")
+                         + text(64,34,label,26,t["ink"],"bold")
+                         + text(64,54,detail,15,t["muted"],"mono"), "trace",
+                         width="48%", link=url)
+
+
+def proof_body(t, p):
+    b = text(24,31,"01 / PRODUCTION SIGNAL",16,t["accent"],"mono")
+    b += text(24,73,"Shipped products, not just prototypes.",33,t["ink"],"bold")
+    for i,(value,label) in enumerate(((len(p["projects"]),"STORE-LINKED APPS"),
+                                    (sum(bool(x.get("ios")) for x in p["projects"]),"APP STORE LINKS"),
+                                    ("50 MB → ≤1 MB","DATA LOAD / REPORTED"))):
+        x = 24 + i*238
+        b += rect(x,94,228,90,t["panel"],8, f'stroke="{t["line"]}"')
+        b += text(x+13,138,value,29 if i==2 else 36,t["accent"],"bold")
+        b += text(x+13,160,label,13,t["muted"],"mono")
+    b += lines(24,211,"Flutter, Firebase and REST, from architecture to release.", 68,19,t["muted"])
+    return b
+
+
+def build(p, stats):
+    d = Deck()
+    home = f'https://github.com/{p["username"]}'
+    d.row(d.pic("hero",
+        f'{p["name"]}: {p["role"]}. Flutter apps for Android and iOS. Based in {p["location"]}. {p["availability"]}.',
+        "100%", hero=True))
+    d.row(d.link("top-portfolio","Portfolio","WORK + CASE STUDIES",p["portfolio"]),
+          d.link("top-linkedin","Hire / collaborate","LINKEDIN",p["linkedin"]))
+    d.row(d.card("proof", W,239,
+                 f"Production: {len(p['projects'])} store-linked apps, including {sum(bool(x.get('ios')) for x in p['projects'])} iOS links. CV-reported data-loading reduction from 50 MB to at most 1 MB.",
+                 lambda t: proof_body(t,p),"proof"))
+    d.row(d.title("work-intro","02 / SHIPPED WORK","Products you can open.","Store listings and published work are one tap away."))
+    cards=[]
+    ordered=sorted(p["projects"],key=lambda item: not item["name"].startswith("Notes:"))
+    for i, item in enumerate(ordered):
+        name, category, desc = item["name"], item["category"], item["description"]
+        details = (f" · {item['downloads']} REPORTED" if item.get("downloads") else "")
+        def body(t, i=i, name=name, category=category, desc=desc, details=details):
+            return (text(19,29,f"{i+1:02d} / {category.upper()}",16,t["accent"],"mono")
+                    + lines(19,62,name,23,27,t["ink"],"bold",28)
+                    + lines(19,123,desc,34,18,t["muted"],step=21)
+                    + text(19,167,"GOOGLE PLAY ↗"+details,13,t["accent"],"mono"))
+        cards.append(d.card(f"app-{i+1:02d}", SMALL,186,
+                     f"{name}. {desc} Open on Google Play. {item.get('downloads') or ''}",
+                     body,"work","48%",item["android"]))
+    for i in range(0,len(cards),2): d.row(*cards[i:i+2])
+    d.row(*[d.link(f"ios-{i}",item["name"].split(":")[0].split(" & ")[0],"OPEN IN APP STORE",item["ios"])
+            for i,item in enumerate(p["projects"],1) if item.get("ios")])
+    d.row(d.title("craft-intro","03 / HOW I BUILD","Features to production.","Performance, architecture, cloud integrations and releases."))
+    stages = [
+        ("01","Load less. Launch faster.","50 MB → ≤1 MB","CV-reported data load reduction with Dart isolates and active-language loading."),
+        ("02","Make UI and data predictable.","FLUTTER + DART","Clean Architecture, BLoC, Riverpod, Provider and GetX; responsive Android and iOS interfaces."),
+        ("03","Design around the data.","FIREBASE + REST","Firestore, FCM, Cloud Functions, SQLite, Hive, AI integrations, OCR and TTS."),
+        ("04","Ship, measure, maintain.","RELEASE ENGINEERING","CI/CD, payments, subscriptions and in-app purchases. CV-reported outcomes: 40% performance improvement and 30%+ monetization impact (project-specific)."),
+    ]
+    for i,(code,title,tag,desc) in enumerate(stages,1):
+        def body(t,code=code,title=title,tag=tag,desc=desc):
+            return (rect(19,19,46,42,t["panel"],8) + text(28,46,code,18,t["accent"],"mono")
+                    + text(78,48,title,29,t["ink"],"bold")
+                    + text(740,40,tag,15,t["accent"],"mono",'text-anchor="end"')
+                    + lines(78,87,desc,69,20,t["muted"],step=24))
+        d.row(d.card(f"craft-{i:02d}",W,134,f"{title} {tag}. {desc}",body,"proof"))
+    def career(t):
+        b=text(24,29,"04 / CAREER LOG",16,t["accent"],"mono")+text(24,65,"Across teams and products.",34,t["ink"],"bold")
+        for i,item in enumerate(p["experience"]):
+            y=99 + i*82
+            b+=rect(23,y,716,75,t["panel"],8)
+            b+=text(38,y+26,item["role"],25,t["ink"],"bold")
+            b+=text(38,y+47,item["company"],19,t["accent"])
+            b+=text(38,y+68,item["detail"],17,t["muted"])
+            b+=text(724,y+27,item["period"],14,t["muted"],"mono",'text-anchor="end"')
+        b+=text(25,372,"BS Computer Science",24,t["ink"],"bold")
+        b+=text(25,396,"PMAS Arid Agriculture University, Rawalpindi",17,t["muted"])
+        b+=text(731,372,"2018–2022 / CGPA 3.46",14,t["accent"],"mono",'text-anchor="end"')
+        return b
+    d.row(d.card("career",W,422,"Career: "+'; '.join(f"{e['role']} at {e['company']}, {e['period']}. {e['detail']}" for e in p["experience"])+". BS Computer Science at PMAS Arid Agriculture University, 2018 to 2022, CGPA 3.46.",career,"trace"))
+    d.row(d.title("more-intro","05 / SELECTED LINKS","Open source and web work.","Browse the implementation or visit the production site."))
+    d.row(d.link("open-source","Flutter UI & motion","OPEN GITHUB REPOSITORY",f"{home}/flutter-ui-and-animations"),
+          d.link("web-work","Ceilings UK","OPEN PRODUCTION SITE","https://uniquesuspendedceilings.co.uk/"))
+    d.row(d.title("credentials-intro","06 / CREDENTIALS","Learning that supports the work.",f"{len(p['credentials'])} qualifications. Tap any verified credential."))
+    cards=[]
+    for i,c in enumerate(p["credentials"],1):
+        def cert(t,i=i,c=c):
+            return (text(19,28,f"{i:02d} / {c['issuer'].upper()}",14,t["accent"],"mono")
+                   +lines(19,59,c["name"],24,24,t["ink"],"bold",25)
+                   +lines(19,136,c["description"],35,17,t["muted"],step=21)
+                   +text(19,199,c["date"],14,t["muted"],"mono")
+                   +text(346,199,"VERIFY ↗" if c.get("url") else "PENDING",14,t["accent"],"mono",'text-anchor="end"'))
+        cards.append(d.card(f"credential-{i:02d}",SMALL,221,
+                         f"{c['name']}. {c['issuer']}, {c['date']}. {c['description']} "+("Verify credential." if c.get("url") else "Verification pending."),
+                         cert,"work","48%",c.get("url")))
+    for i in range(0,len(cards),2): d.row(*cards[i:i+2])
+
+    def telemetry(t):
+        b=text(24,30,"07 / GITHUB ACTIVITY",16,t["accent"],"mono")+text(24,67,"A year of work, one square at a time.",33,t["ink"],"bold")
+        for i,(key,val) in enumerate((("PUBLIC REPOS",stats.get("repos")),("STARS",stats.get("stars")),("FOLLOWERS",stats.get("followers")),("CONTRIBUTIONS",stats.get("total")),("CURRENT STREAK",stats.get("currentStreak")),("LONGEST STREAK",stats.get("longest")))):
+            x=24+(i%3)*238; y=87+(i//3)*60
+            b+=rect(x,y,225,52,t["panel"],6)
+            b+=text(x+12,y+22,val if val is not None else "—",25,t["accent"],"bold")
+            b+=text(x+12,y+43,key,13,t["muted"],"mono")
+        days=stats.get("days",[])
+        if days:
+            from datetime import date, timedelta
+            vals={d["date"]:d["count"] for d in days}
+            end=date.fromisoformat(days[-1]["date"])
+            start=end-timedelta(days=((end.weekday()+1)%7)+364)
+            # One compact path per tone, not hundreds of SVG DOM nodes.
+            for level, color in enumerate(t["levels"]):
+                cells=[]
+                for i in range(371):
+                    v=vals.get((start+timedelta(days=i)).isoformat(),0)
+                    l=0 if v==0 else 1 if v<3 else 2 if v<6 else 3 if v<10 else 4
+                    if l==level:
+                        x,y=24+(i//7)*13.5,223+(i%7)*11
+                        cells.append(f"M{x:g} {y}h9v8h-9z")
+                b+=f'<path fill="{color}" d="{"".join(cells)}"/>'
+            stamp=(stats.get("calendarUpdated") or stats.get("updated") or "")[:10]
+            b+=text(24,321,f'{("LAST GOOD SNAPSHOT" if stats.get("calendarStale") else "CALENDAR REFRESH")} / {stamp} UTC',16,t["muted"],"mono")
+        else:
+            b+=text(24,260,"Contribution calendar not available.",24,t["muted"],"bold")
+        return b
+    d.row(d.card("activity",W,345,
+                 f'GitHub activity. Public repositories {stats.get("repos","unavailable")}; stars {stats.get("stars","unavailable")}; followers {stats.get("followers","unavailable")}; contributions {stats.get("total","unavailable")}; current streak {stats.get("currentStreak","unavailable")}; longest streak {stats.get("longest","unavailable")}. Click for GitHub contribution history.',
+                 telemetry,"activity",link=home))
+    d.row(d.link("repos","Repositories","BROWSE MY CODE",home+"?tab=repositories"),
+          d.link("contributions","Contribution history","OPEN FULL GITHUB HISTORY",home))
+    d.row(d.title("contact-intro","08 / CONTACT","Let’s build a Flutter product.","Available for full-time roles and product collaborations."))
+    links=[("Portfolio","EXPLORE THE WORK",p["portfolio"]),("LinkedIn","HIRING + COLLABORATION",p["linkedin"]),
+           ("Email","SEND A PROJECT BRIEF","mailto:"+p["email"]),("WhatsApp","START A CONVERSATION",p["whatsapp"])]
+    links += [(k,"OPEN PROFILE",v) for k,v in p["socials"].items()]
+    cards=[d.link(f"contact-{i:02d}",name,detail,url) for i,(name,detail,url) in enumerate(links,1)]
+    for i in range(0,len(cards),2): d.row(*cards[i:i+2])
+    write(ROOT/"README.md",("\n\n".join(d.markup)+"\n").encode())
+    # Remove legacy cards only when they live in this generated-output directory.
+    for path in OUT.iterdir():
+        if path.is_file() and path.suffix in {".gif",".png",".svg"} and path.name not in d.expected:
+            path.unlink()
+    return d
+
+
+if __name__ == "__main__":
+    OUT.mkdir(exist_ok=True)
+    p=json.loads((ROOT/"profile.json").read_text())
+    pixels=json.loads((ASSETS/"portrait-grid.json").read_text())
+    stats=json.loads((ASSETS/"github-data.json").read_text())
+    if "--skip-hero" not in sys.argv:
+        generate_hero(p,pixels)
+    deck=build(p,stats)
+    print(f"Generated {deck.i} grid tiles plus hero, {len(deck.expected)} dark/light and motion assets.")

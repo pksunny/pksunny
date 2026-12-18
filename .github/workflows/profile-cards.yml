@@ -19,15 +19,29 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install rendering dependency
+        run: python -m pip install -r scripts/requirements.txt
+      - name: Test stats refresh behavior
+        run: node --test scripts/sync.test.mjs
       - name: Fetch available GitHub statistics
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
         run: node scripts/sync.mjs
-      - name: Generate theme-aware cards
-        run: node scripts/generate.mjs
-      - name: Validate generated files
-        run: node scripts/validate.mjs
+      - name: Generate grid and assets
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = schedule ]; then
+            python scripts/generate.py --skip-hero
+          else
+            python scripts/generate.py
+          fi
+      - name: Validate XML, image frames, links and generated output
+        run: python scripts/validate.py
       - name: Commit changed assets
         run: |
           git config user.name 'github-actions[bot]'
