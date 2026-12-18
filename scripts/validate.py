@@ -85,8 +85,8 @@ for filename in parser.assets:
         check_text_bounds(tree, filename)
     elif p.suffix==".gif":
         with Image.open(p) as im, Image.open(p.with_suffix(".png")) as png:
-            assert im.size == png.size == (760,305), filename
-            assert 20 < im.n_frames < 60 and p.stat().st_size < 225_000, filename
+            assert im.size == png.size == (1900,838), filename
+            assert 20 < im.n_frames < 60 and p.stat().st_size < 550_000, filename
             assert "loop" not in im.info, filename
             delta = ImageChops.difference(im.convert("RGB"), png.convert("RGB"))
             assert sum(ImageStat.Stat(delta).mean) < 5, "First frame differs unexpectedly from visible fallback"
@@ -96,7 +96,7 @@ for filename in parser.assets:
             delta = ImageChops.difference(im.convert("RGB"), png.convert("RGB"))
             assert sum(ImageStat.Stat(delta).mean) < 5, "Final portrait doesn't return to static state"
 for theme in ("dark","light"):
-    img=Image.open(D/f"hero-{theme}.png").convert("RGB")
-    portrait=img.crop((27,70,227,270))
+    img=Image.open(D/f"hero-retina-{theme}.png").convert("RGB")
+    portrait=img.crop((68,175,568,675))
     assert len(portrait.getcolors(500)) >= 5, "Missing portrait grid tones"
 print(f"Validated {len(parser.images)} tiles; {len(parser.assets)} assets, {sum(parser.links.values())} clickable images, all configured destinations, and both animated portraits.")

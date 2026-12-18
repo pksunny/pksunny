@@ -28,6 +28,9 @@ SANS = FONT_DIR / "DejaVuSans.ttf"
 BOLD = FONT_DIR / "DejaVuSans-Bold.ttf"
 MONO = FONT_DIR / "DejaVuSansMono.ttf"
 W = 760
+HERO_SCALE = 2.5
+HERO_HEIGHT = 335
+HERO_ASSET = "hero-retina"  # Versioned path bypasses caches of the smaller hero.
 SMALL = 368
 MEDIUM = 620
 ESC = html.escape
@@ -99,30 +102,50 @@ def frame(w, h, t, caption, body, active="", idx=0):
 def hero_image(pixels, theme, p, frame_index=None):
     assert len(pixels) == 1600 and all(isinstance(v, int) and 0 <= v <= 255 for v in pixels)
     t = THEMES[theme]
-    h = 305
-    im = Image.new("RGB", (W, h), t["bg"])
+    h = HERO_HEIGHT
+    def px(value):
+        return round(value * HERO_SCALE)
+    def coords(values):
+        return tuple(px(v) for v in values)
+    def scaled_font(size, kind):
+        return font(px(size), kind)
+
+    im = Image.new("RGB", coords((W, h)), t["bg"])
     draw = ImageDraw.Draw(im)
+
+    def line(points, fill):
+        draw.line(coords(points), fill=fill, width=max(1, px(0.55)))
+
+    def box(bounds, fill):
+        draw.rectangle(coords(bounds), fill=fill)
+
+    def rounded(bounds, radius, outline, width=1, fill=None):
+        draw.rounded_rectangle(coords(bounds), radius=px(radius), fill=fill,
+                               outline=outline, width=max(1, px(width)))
+
+    def label(point, value, fill, font):
+        draw.text(coords(point), value, fill=fill, font=font)
     for x in range(17, W-13, 18):
-        draw.line((x, 2, x, h-3), fill=t["panel"])
+        line((x, 2, x, h-3), fill=t["panel"])
     for y in range(17, h-13, 18):
-        draw.line((2, y, W-3, y), fill=t["panel"])
-    draw.rounded_rectangle((1,1,W-2,h-2), radius=13, outline=t["line"], width=2)
-    draw.rectangle((18, 49, W-19, 49), fill=t["line"])
-    draw.rounded_rectangle((22,65,231,274), radius=10, fill=t["panel"], outline=t["line"], width=2)
-    draw.rounded_rectangle((520,15,735,39), radius=8, fill=t["panel"], outline=t["line"])
-    draw.rectangle((532,24,539,31), fill=t["accent"])
-    draw.text((549, 22), "AVAILABLE FOR WORK", fill=t["accent"], font=font(12,"mono"))
-    draw.text((23,20), "MH / MOBILE ENGINEERING", fill=t["accent"], font=font(15,"mono"))
-    draw.text((259,69), p["role"].upper(), fill=t["accent"], font=font(19,"mono"))
+        line((2, y, W-3, y), fill=t["panel"])
+    rounded((1,1,W-2,h-2), radius=13, outline=t["line"], width=2)
+    box((18, 49, W-19, 49), fill=t["line"])
+    rounded((22,65,231,274), radius=10, fill=t["panel"], outline=t["line"], width=2)
+    rounded((520,15,735,39), radius=8, fill=t["panel"], outline=t["line"])
+    box((532,24,539,31), fill=t["accent"])
+    label((549, 22), "AVAILABLE FOR WORK", fill=t["accent"], font=scaled_font(12,"mono"))
+    label((23,20), "MH / MOBILE ENGINEERING", fill=t["accent"], font=scaled_font(15,"mono"))
+    label((259,69), p["role"].upper(), fill=t["accent"], font=scaled_font(19,"mono"))
     name_lines=(p["name"].split(" ",1)+[""])[:2]
     for start,line in zip((95,144),name_lines):
         size=47
-        while size>24 and draw.textlength(line,font=font(size,"bold"))>470:
+        while size>24 and draw.textlength(line,font=scaled_font(size,"bold"))>px(470):
             size-=1
-        draw.text((256,start), line, fill=t["ink"], font=font(size,"bold"))
-    draw.text((259,209), "Production Flutter apps for Android & iOS.", fill=t["ink"], font=font(21,"sans"))
-    draw.text((259,245), "PAKISTAN  /  REMOTE OR RELOCATION", fill=t["muted"], font=font(16,"mono"))
-    draw.text((259,275), "ARCHITECTURE  •  PERFORMANCE  •  RELEASE", fill=t["accent"], font=font(16,"mono"))
+        label((256,start), line, fill=t["ink"], font=scaled_font(size,"bold"))
+    label((259,209), "Production Flutter apps for Android & iOS.", fill=t["ink"], font=scaled_font(21,"sans"))
+    label((259,245), "PAKISTAN  /  REMOTE OR RELOCATION", fill=t["muted"], font=scaled_font(16,"mono"))
+    label((259,275), "ARCHITECTURE  •  PERFORMANCE  •  RELEASE", fill=t["accent"], font=scaled_font(16,"mono"))
     for i, val in enumerate(pixels):
         x, y = i % 40, i // 40
         level = min(4, val // 52)
@@ -131,11 +154,12 @@ def hero_image(pixels, theme, p, frame_index=None):
             phase = (x * .7 + y * .9) - (-7 + frame_index * 2.3)
             if 0 <= phase < 8 and level > 0:
                 level = min(4, level + (2 if phase < 3 else 1))
-        draw.rectangle((27 + x*5,70 + y*5,30 + x*5,73 + y*5), fill=t["levels"][level])
-    for i in range(41):
-        x = 242+i*12
+        box((27 + x*5,70 + y*5,30 + x*5,73 + y*5), fill=t["levels"][level])
+    # Align both ends with the inner panel edges and leave a full footer gutter.
+    for i in range(48):
+        x = 22 + i * ((W - 44 - 7) / 47)
         color = t["accent"] if frame_index is not None and i <= frame_index*1.4 else t["line"]
-        draw.rectangle((x, 299, x+6, 301), fill=color)
+        box((x, h-25, x+7, h-22), fill=color)
     return im
 
 
@@ -145,19 +169,19 @@ def generate_hero(cfg, pixels):
         base = hero_image(pixels, theme, cfg)
         bio = io.BytesIO()
         base.save(bio, "PNG", optimize=True)
-        write(OUT / f"hero-{theme}.png", bio.getvalue())
+        write(OUT / f"{HERO_ASSET}-{theme}.png", bio.getvalue())
         frames = [base] + [hero_image(pixels, theme, cfg, i) for i in range(35)] + [base]
         motion_out = io.BytesIO()
         # No looping: the complete portrait is in frame 1 and the final frame.
         frames[0].save(motion_out, "GIF", save_all=True, append_images=frames[1:],
                        duration=[180]+[55]*35+[1000], optimize=True, disposal=1)
-        write(OUT / f"hero-{theme}.gif", motion_out.getvalue())
+        write(OUT / f"{HERO_ASSET}-{theme}.gif", motion_out.getvalue())
 
 
 class Deck:
     def __init__(self):
         self.markup = ['<!-- Generated by scripts/generate.py. Edit profile.json and the generator. -->']
-        self.expected = {"hero-dark.png", "hero-light.png", "hero-dark.gif", "hero-light.gif"}
+        self.expected = {f"{HERO_ASSET}-{theme}.{fmt}" for theme in THEMES for fmt in ("png", "gif")}
         self.i = 0
 
     def pic(self, name, alt, width, link=None, hero=False):
@@ -218,7 +242,7 @@ def proof_body(t, p):
 def build(p, stats):
     d = Deck()
     home = f'https://github.com/{p["username"]}'
-    d.row(d.pic("hero",
+    d.row(d.pic(HERO_ASSET,
         f'{p["name"]}: {p["role"]}. Flutter apps for Android and iOS. Based in {p["location"]}. {p["availability"]}.',
         "100%", hero=True))
     d.row(d.link("top-portfolio","Portfolio","WORK + CASE STUDIES",p["portfolio"]),
