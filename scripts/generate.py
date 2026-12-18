@@ -43,7 +43,7 @@ def font(size: int, kind: str):
 
 
 def checked_href(url: str):
-    if re.fullmatch(r"#profile-[a-z0-9-]+", url):
+    if re.fullmatch(r"#(?:user-content-)?profile-[a-z0-9-]+", url):
         return url
     parsed = urlparse(url)
     if parsed.scheme == "mailto" and parsed.path and "@" in parsed.path:
@@ -240,7 +240,7 @@ def store_proof(deck, slug, count, label):
                      text(20,49,count,43,t["accent"],"bold")
                      + text(20,83,label,25,t["ink"],"bold")
                      + text(20,107,"VIEW LIVE LISTINGS ↗",14,t["muted"],"mono"),
-                     "proof","48%",f"#profile-{slug}-apps")
+                     "proof","48%",f"#user-content-profile-{slug}-apps")
 
 
 def app_card(deck, item, store, sequence):

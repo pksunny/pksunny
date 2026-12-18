@@ -77,9 +77,9 @@ preserved.update(p[k] for p in cfg["projects"] for k in ("android","ios") if p.g
 preserved.update(c["url"] for c in cfg["credentials"] if c.get("url"))
 assert preserved.issubset(parser.links), sorted(preserved-set(parser.links))
 for url in parser.links:
-    assert url.startswith(("https://", "mailto:")) or (url.startswith("#") and url[1:] in parser.anchors), url
+    assert url.startswith(("https://", "mailto:")) or (url.startswith("#user-content-") and url.removeprefix("#user-content-") in parser.anchors), url
 for slug,key,name in (("play","android","Live Play Store Apps"),("apple","ios","Live App Store Apps")):
-    assert parser.links[f"#profile-{slug}-apps"] == 1
+    assert parser.links[f"#user-content-profile-{slug}-apps"] == 1
     expected=[app for app in cfg["projects"] if app.get(key) and (key!="android" or app.get("androidAvailable",True))]
     for app in expected:
         assert parser.links[app[key]]==1, f"Expected one full-width store tile for {app[key]}"

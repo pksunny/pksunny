@@ -14,8 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="#profile-play-apps"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./generated/proof-play-light-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./generated/proof-play-dark-still.svg"><source media="(prefers-color-scheme: light)" srcset="./generated/proof-play-light.svg"><img alt="11 Live Play Store Apps. See the live listings." width="48%" src="./generated/proof-play-dark.svg"></picture></a>
-  <a href="#profile-apple-apps"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./generated/proof-apple-light-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./generated/proof-apple-dark-still.svg"><source media="(prefers-color-scheme: light)" srcset="./generated/proof-apple-light.svg"><img alt="2 Live App Store Apps. See the live listings." width="48%" src="./generated/proof-apple-dark.svg"></picture></a>
+  <a href="#user-content-profile-play-apps"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./generated/proof-play-light-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./generated/proof-play-dark-still.svg"><source media="(prefers-color-scheme: light)" srcset="./generated/proof-play-light.svg"><img alt="11 Live Play Store Apps. See the live listings." width="48%" src="./generated/proof-play-dark.svg"></picture></a>
+  <a href="#user-content-profile-apple-apps"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./generated/proof-apple-light-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./generated/proof-apple-dark-still.svg"><source media="(prefers-color-scheme: light)" srcset="./generated/proof-apple-light.svg"><img alt="2 Live App Store Apps. See the live listings." width="48%" src="./generated/proof-apple-dark.svg"></picture></a>
 </p>
 
 <p align="center">
