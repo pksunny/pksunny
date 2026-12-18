@@ -374,7 +374,7 @@ def build(p, stats, pixels):
     for i,item in enumerate(play_apps[:3],1):
         d.row(compact_card(d,f"selected-{i:02d}",item["name"],"GOOGLE PLAY ↗",item["description"],"work",item["android"]))
     d.row(d.title("case-intro","04 / ENGINEERING EXAMPLES","Look at the work",
-                  "Public apps, Flutter examples and this profile’s source."))
+                  "Try the Notes app or inspect the Flutter code."))
     for i,case in enumerate(p["caseStudies"],1):
         d.row(story_card(d,i,case))
         d.row(*(d.link(f"case-{i:02d}-link-{j:02d}",item["label"],"OPEN SOURCE ↗" if i>1 else "VIEW LISTING ↗",item["url"])

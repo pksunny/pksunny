@@ -60,7 +60,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./generated/case-intro-light-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./generated/case-intro-dark-still.svg"><source media="(prefers-color-scheme: light)" srcset="./generated/case-intro-light.svg"><img alt="Look at the work. Public apps, Flutter examples and this profile’s source." width="100%" src="./generated/case-intro-dark.svg"></picture>
+  <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./generated/case-intro-light-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./generated/case-intro-dark-still.svg"><source media="(prefers-color-scheme: light)" srcset="./generated/case-intro-light.svg"><img alt="Look at the work. Try the Notes app or inspect the Flutter code." width="100%" src="./generated/case-intro-dark.svg"></picture>
 </p>
 
 <p align="center">
@@ -78,14 +78,6 @@
 
 <p align="center">
   <a href="https://github.com/pksunny/flutter-ui-and-animations"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./generated/case-02-link-01-light-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./generated/case-02-link-01-dark-still.svg"><source media="(prefers-color-scheme: light)" srcset="./generated/case-02-link-01-light.svg"><img alt="Flutter code: OPEN SOURCE ↗" width="48%" src="./generated/case-02-link-01-dark.svg"></picture></a>
-</p>
-
-<p align="center">
-  <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./generated/case-03-light-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./generated/case-03-dark-still.svg"><source media="(prefers-color-scheme: light)" srcset="./generated/case-03-light.svg"><img alt="A generated portfolio on GitHub. Maintain one profile across different themes and motion preferences. Structured data feeds reusable card templates. GitHub Actions refreshes the contribution display. The repository contains the generator, validation and separate static variants." width="100%" src="./generated/case-03-dark.svg"></picture>
-</p>
-
-<p align="center">
-  <a href="https://github.com/pksunny/pksunny/tree/main/scripts"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./generated/case-03-link-01-light-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./generated/case-03-link-01-dark-still.svg"><source media="(prefers-color-scheme: light)" srcset="./generated/case-03-link-01-light.svg"><img alt="Generator: OPEN SOURCE ↗" width="48%" src="./generated/case-03-link-01-dark.svg"></picture></a>
 </p>
 
 <p align="center">

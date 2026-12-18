@@ -32,12 +32,6 @@ Small UI examples make interaction states easier to inspect. Trace the delete-an
 
 - [Flutter code](https://github.com/pksunny/flutter-ui-and-animations)
 
-### A generated portfolio on GitHub
-
-Maintain one profile across different themes and motion preferences. Structured data feeds reusable card templates. GitHub Actions refreshes the contribution display. The repository contains the generator, validation and separate static variants.
-
-- [Generator](https://github.com/pksunny/pksunny/tree/main/scripts)
-
 ## Experience
 
 - **Senior Flutter Developer**, Zippy Ecom Solutions (JUL 2025 — NOV 2026). Built Flutter features for e-commerce, including payments and real-time dispatch with Firebase.

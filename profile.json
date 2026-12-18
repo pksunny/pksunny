@@ -324,24 +324,6 @@
           "url": "https://github.com/pksunny/flutter-ui-and-animations"
         }
       ]
-    },
-    {
-      "title": "A generated portfolio on GitHub",
-      "kicker": "PUBLIC IMPLEMENTATION",
-      "context": "Maintain one profile across different themes and motion preferences.",
-      "approach": "Structured data feeds reusable card templates. GitHub Actions refreshes the contribution display.",
-      "detail": "The repository contains the generator, validation and separate static variants.",
-      "flow": [
-        "Data",
-        "Render",
-        "Validate"
-      ],
-      "links": [
-        {
-          "label": "Generator",
-          "url": "https://github.com/pksunny/pksunny/tree/main/scripts"
-        }
-      ]
     }
   ],
   "lifecycle": [
