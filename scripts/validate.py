@@ -4,12 +4,27 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree as ET
-from PIL import Image, ImageChops, ImageStat
+from PIL import Image, ImageChops, ImageFont, ImageStat
 import json
+import os
 
 ROOT = Path(__file__).resolve().parents[1]
 D = ROOT / "generated"
 SVG = "{http://www.w3.org/2000/svg}"
+FONTS = Path(os.environ.get("PROFILE_FONT_DIR", "/usr/share/fonts/truetype/dejavu"))
+
+def check_text_bounds(tree, filename):
+    # Measure with conservative DejaVu equivalents to catch accidental clipping.
+    # This is an extent check, not a substitute for visual browser inspection.
+    width, height = int(tree.get("width")), int(tree.get("height"))
+    for node in tree.iter(SVG + "text"):
+        x, y, size = float(node.get("x")), float(node.get("y")), int(node.get("font-size"))
+        face = ("DejaVuSansMono.ttf" if node.get("font-family") == "monospace" else
+                "DejaVuSans-Bold.ttf" if node.get("font-weight") == "800" else "DejaVuSans.ttf")
+        length = ImageFont.truetype(FONTS / face, size).getlength(node.text or "")
+        left,right = (x-length,x) if node.get("text-anchor") == "end" else (x,x+length)
+        assert left >= 5 and right <= width-5 and y+size*.24 <= height-3, f"{filename}: clipped text {node.text!r}"
+
 
 class GridParser(HTMLParser):
     def __init__(self):
@@ -52,7 +67,7 @@ assert len(parser.assets) == len(parser.images)*4, "Each image needs dark/light 
 assert parser.assets == {p.name for p in D.iterdir() if p.is_file()}, "Missing or orphan generated assets"
 cfg=json.loads((ROOT/"profile.json").read_text())
 preserved={cfg["portfolio"],cfg["linkedin"],cfg["whatsapp"],"mailto:"+cfg["email"],*cfg["socials"].values()}
-preserved.update(p[k] for p in cfg["projects"] for k in ("android","ios") if p.get(k))
+preserved.update(p[k] for p in cfg["projects"] for k in ("android","ios") if p.get(k) and (k != "android" or p.get("androidAvailable", True)))
 preserved.update(c["url"] for c in cfg["credentials"] if c.get("url"))
 assert preserved.issubset(parser.links), sorted(preserved-set(parser.links))
 assert not any(not url.startswith(("https://", "mailto:")) for url in parser.links)
@@ -67,6 +82,7 @@ for filename in parser.assets:
         assert not tags.intersection({"script","foreignObject","image","iframe"}), filename
         assert bool(tags.intersection({"animate","animateTransform"})) != filename.endswith("-still.svg"), filename
         assert p.stat().st_size < 40_000, filename
+        check_text_bounds(tree, filename)
     elif p.suffix==".gif":
         with Image.open(p) as im, Image.open(p.with_suffix(".png")) as png:
             assert im.size == png.size == (760,305), filename

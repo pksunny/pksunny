@@ -29,6 +29,7 @@ BOLD = FONT_DIR / "DejaVuSans-Bold.ttf"
 MONO = FONT_DIR / "DejaVuSansMono.ttf"
 W = 760
 SMALL = 368
+MEDIUM = 620
 ESC = html.escape
 
 
@@ -208,7 +209,7 @@ def proof_body(t, p):
                                     ("50 MB → ≤1 MB","DATA LOAD / REPORTED"))):
         x = 24 + i*238
         b += rect(x,94,228,90,t["panel"],8, f'stroke="{t["line"]}"')
-        b += text(x+13,138,value,29 if i==2 else 36,t["accent"],"bold")
+        b += text(x+13,138,value,24 if i==2 else 36,t["accent"],"bold")
         b += text(x+13,160,label,13,t["muted"],"mono")
     b += lines(24,211,"Flutter, Firebase and REST, from architecture to release.", 68,19,t["muted"])
     return b
@@ -230,18 +231,22 @@ def build(p, stats):
     ordered=sorted(p["projects"],key=lambda item: not item["name"].startswith("Notes:"))
     for i, item in enumerate(ordered):
         name, category, desc = item["name"], item["category"], item["description"]
-        details = (f" · {item['downloads']} REPORTED" if item.get("downloads") else "")
-        def body(t, i=i, name=name, category=category, desc=desc, details=details):
-            return (text(19,29,f"{i+1:02d} / {category.upper()}",16,t["accent"],"mono")
-                    + lines(19,62,name,23,27,t["ink"],"bold",28)
-                    + lines(19,123,desc,34,18,t["muted"],step=21)
-                    + text(19,167,"GOOGLE PLAY ↗"+details,13,t["accent"],"mono"))
-        cards.append(d.card(f"app-{i+1:02d}", SMALL,186,
-                     f"{name}. {desc} Open on Google Play. {item.get('downloads') or ''}",
-                     body,"work","48%",item["android"]))
-    for i in range(0,len(cards),2): d.row(*cards[i:i+2])
+        android = item.get("androidAvailable", True)
+        target = item["android"] if android else item["ios"]
+        store = "Google Play" if android else "App Store"
+        downloads = item.get("downloads") if android else None
+        details = f" · {downloads} REPORTED" if downloads else ""
+        def body(t, i=i, name=name, category=category, desc=desc, details=details, store=store):
+            return (text(21,31,f"{i+1:02d} / {category.upper()}",17,t["accent"],"mono")
+                    + text(21,69,name,29,t["ink"],"bold")
+                    + text(21,101,desc,21,t["muted"])
+                    + text(596,130,store.upper()+" ↗"+details,15,t["accent"],"mono",'text-anchor="end"'))
+        cards.append(d.card(f"app-{i+1:02d}", MEDIUM,149,
+                     f"{name}. {desc} Open on {store}. {downloads or ''}",
+                     body,"work",link=target))
+    for card in cards: d.row(card)
     d.row(*[d.link(f"ios-{i}",item["name"].split(":")[0].split(" & ")[0],"OPEN IN APP STORE",item["ios"])
-            for i,item in enumerate(p["projects"],1) if item.get("ios")])
+            for i,item in enumerate(p["projects"],1) if item.get("ios") and item.get("androidAvailable",True)])
     d.row(d.title("craft-intro","03 / HOW I BUILD","Features to production.","Performance, architecture, cloud integrations and releases."))
     stages = [
         ("01","Load less. Launch faster.","50 MB → ≤1 MB","CV-reported data load reduction with Dart isolates and active-language loading."),
@@ -254,8 +259,8 @@ def build(p, stats):
             return (rect(19,19,46,42,t["panel"],8) + text(28,46,code,18,t["accent"],"mono")
                     + text(78,48,title,29,t["ink"],"bold")
                     + text(740,40,tag,15,t["accent"],"mono",'text-anchor="end"')
-                    + lines(78,87,desc,69,20,t["muted"],step=24))
-        d.row(d.card(f"craft-{i:02d}",W,134,f"{title} {tag}. {desc}",body,"proof"))
+                    + lines(78,87,desc,56,20,t["muted"],step=24))
+        d.row(d.card(f"craft-{i:02d}",W,161,f"{title} {tag}. {desc}",body,"proof"))
     def career(t):
         b=text(24,29,"04 / CAREER LOG",16,t["accent"],"mono")+text(24,65,"Across teams and products.",34,t["ink"],"bold")
         for i,item in enumerate(p["experience"]):
@@ -277,15 +282,15 @@ def build(p, stats):
     cards=[]
     for i,c in enumerate(p["credentials"],1):
         def cert(t,i=i,c=c):
-            return (text(19,28,f"{i:02d} / {c['issuer'].upper()}",14,t["accent"],"mono")
-                   +lines(19,59,c["name"],24,24,t["ink"],"bold",25)
-                   +lines(19,136,c["description"],35,17,t["muted"],step=21)
-                   +text(19,199,c["date"],14,t["muted"],"mono")
-                   +text(346,199,"VERIFY ↗" if c.get("url") else "PENDING",14,t["accent"],"mono",'text-anchor="end"'))
-        cards.append(d.card(f"credential-{i:02d}",SMALL,221,
+            return (text(21,31,f"{i:02d} / {c['issuer'].upper()}",16,t["accent"],"mono")
+                   +lines(21,67,c["name"],33,28,t["ink"],"bold",30)
+                   +lines(21,131,c["description"],54,19,t["muted"],step=23)
+                   +text(21,207,c["date"],16,t["muted"],"mono")
+                   +text(596,207,"VERIFY ↗" if c.get("url") else "PENDING",17,t["accent"],"mono",'text-anchor="end"'))
+        cards.append(d.card(f"credential-{i:02d}",MEDIUM,226,
                          f"{c['name']}. {c['issuer']}, {c['date']}. {c['description']} "+("Verify credential." if c.get("url") else "Verification pending."),
-                         cert,"work","48%",c.get("url")))
-    for i in range(0,len(cards),2): d.row(*cards[i:i+2])
+                         cert,"work",link=c.get("url")))
+    for card in cards: d.row(card)
 
     def telemetry(t):
         b=text(24,30,"07 / GITHUB ACTIVITY",16,t["accent"],"mono")+text(24,67,"A year of work, one square at a time.",33,t["ink"],"bold")

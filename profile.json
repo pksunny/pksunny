@@ -55,6 +55,7 @@
       "description": "Hydration goals and drink reminders.",
       "downloads": "5K+",
       "android": "https://play.google.com/store/apps/details?id=com.waterreminder.watertracker.hydrated",
+      "androidAvailable": false,
       "ios": "https://apps.apple.com/us/app/water-reminder-drink-enough/id6799068269"
     },
     {
